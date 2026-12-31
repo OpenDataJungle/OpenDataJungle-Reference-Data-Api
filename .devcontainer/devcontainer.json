@@ -10,7 +10,8 @@
   },
   "runArgs": [
     "--cap-add=NET_ADMIN",
-    "--cap-add=NET_RAW"
+    "--cap-add=NET_RAW",
+    "--add-host=host.docker.internal:host-gateway"
   ],
   "forwardPorts": [8083],
   "portsAttributes": {
@@ -45,12 +46,17 @@
       }
     }
   },
+  "initializeCommand": ["sh", "${localWorkspaceFolder}/.devcontainer/link-siblings.sh"],
   "remoteUser": "node",
   "mounts": [
     "source=claude-code-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
     "source=claude-code-config-${devcontainerId},target=/home/node/.claude,type=volume",
     "source=maven-m2-${devcontainerId},target=/home/node/.m2,type=volume",
-    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind"
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
+    "source=${localWorkspaceFolder}/.devcontainer/.siblings/OpenDataJungle-Commons,target=/OpenDataJungle-Commons,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.devcontainer/.siblings/OpenDataJungle-Conversation-Api,target=/OpenDataJungle-Conversation-Api,type=bind,readonly",
+    "source=${localWorkspaceFolder}/.devcontainer/.siblings/OpenDataJungle-Knowledge-Api,target=/OpenDataJungle-Knowledge-Api,type=bind,readonly"
+
   ],
   "containerEnv": {
     "NODE_OPTIONS": "--max-old-space-size=4096",
