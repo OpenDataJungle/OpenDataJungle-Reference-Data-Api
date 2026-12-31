@@ -153,7 +153,7 @@ class UserControllerSecurityIT {
 
     @Test
     void getOrCreateMe_shouldReturnExistingUser_whenCurrentJwtUserAlreadyRegistered() throws Exception {
-        // The seeded anonymous user has authId=anonymous / authIss=https://system.internal.localhost (see init-reference-data.sql)
+        // The seeded anonymous user has authId=anonymous / authIss=https://system.internal.localhost (see 002-default-data.sql)
         mockMvc.perform(post(USERS_PATH + "/me")
                         .with(jwt()
                                 .authorities(new SimpleGrantedAuthority(ME_SCOPE))

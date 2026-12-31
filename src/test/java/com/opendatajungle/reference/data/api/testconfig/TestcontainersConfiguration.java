@@ -15,7 +15,6 @@ public class TestcontainersConfiguration {
         return new PostgreSQLContainer(DockerImageName.parse("pgvector/pgvector:pg18"))
                 .withDatabaseName("testdb")
                 .withUsername("test")
-                .withPassword("test")
-                .withInitScripts("init-reference-data.sql");
+                .withPassword("test");
     }
 }
